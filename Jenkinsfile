@@ -3,9 +3,9 @@ pipeline {
     agent any
 
     environment {
-        DOCKER_USER = 'your-dockerhub-username'
+        DOCKER_USER = 'payalpd12345'
         IMAGE_NAME = 'aws-cicd-demo'
-        APP_SERVER = 'ubuntu@APP_PUBLIC_IP'
+        APP_SERVER = 'ec2-user@13.201.6.185'
     }
 
     stages {
@@ -13,7 +13,7 @@ pipeline {
         stage('Checkout') {
             steps {
                 git branch: 'main',
-                    url: 'YOUR_GITHUB_REPOSITORY_URL'
+                    url: 'https://github.com/payalpd/aws-cicd-demo'
             }
         }
 

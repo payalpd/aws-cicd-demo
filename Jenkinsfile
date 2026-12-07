@@ -49,21 +49,33 @@ pipeline {
             }
         }
 
-        stage('Deploy to EC2') {
-            steps {
-                sshagent(credentials: ['app-server-ssh']) {
+        
+         stage('Deploy to EC2') {
+                steps {
+                    sshagent(credentials: ['app-server-ssh']) {
+
                     sh '''
-                    ssh -o StrictHostKeyChecking=accept-new $APP_SERVER '
-                    sudo docker pull $DOCKER_USER/$IMAGE_NAME:latest &&
+                    ssh -o StrictHostKeyChecking=accept-new \
+                    ec2-user@13.201.6.185 "
+                    set -e
+
+                    sudo docker pull payalpd12345/aws-cicd-demo:latest
+
                     sudo docker rm -f myapp || true
-                    sudo docker run -d --restart unless-stopped \
-                    --name myapp -p 80:80 \
-                    $DOCKER_USER/$IMAGE_NAME:latest
-                    '
+
+                    sudo docker run -d \
+                    --restart unless-stopped \
+                    --name myapp \
+                    -p 80:80 \
+                    payalpd12345/aws-cicd-demo:latest
+
+                    sudo docker ps
+                    "
                     '''
+                    }
                 }
             }
-        }
+
     }
 
     post {
